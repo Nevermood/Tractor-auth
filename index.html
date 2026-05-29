@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Вход - ДонТех</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Background grid -->
+    <div class="bg-grid"></div>
+
+    <div class="app-container">
+        <!-- Hero Section with the Tractor Image -->
+        <main class="hero-section">
+            <div class="hero-image"></div>
+            
+            <header class="logo">
+                <svg width="48" height="32" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span class="logo-text">ДонТех</span>
+            </header>
+
+            <footer class="status-indicators">
+                <div class="indicator">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 9l-5-5-4 4-4-4"/></svg>
+                    Маршрут
+                </div>
+                <div class="indicator">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0 1 12 2a8 8 0 0 1 8 8.2c0 7.3-8 11.8-8 11.8z"/><circle cx="12" cy="10" r="3"/></svg>
+                    GPS
+                </div>
+                <div class="indicator">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+                    Камеры
+                </div>
+            </footer>
+        </main>
+
+        <!-- Login Card Section -->
+        <aside class="login-section">
+            <div class="login-card">
+                <h2 id="card-title">Вход</h2>
+                <p class="subtitle" id="card-subtitle">Войдите под своей учетной записью оператора.</p>
+                
+                <div class="auth-toggle">
+                    <button type="button" class="toggle-btn active" id="btn-login">Авторизация</button>
+                    <button type="button" class="toggle-btn" id="btn-register">Регистрация</button>
+                </div>
+                
+                <!-- Login Form -->
+                <form class="auth-form" id="form-login">
+                    <div class="input-group">
+                        <input type="text" placeholder="Логин" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" placeholder="Пароль" required>
+                    </div>
+                    
+                    <label class="checkbox-container">
+                        <input type="checkbox">
+                        <span class="checkmark"></span>
+                        Запомнить на планшете
+                    </label>
+                    
+                    <button type="submit" class="submit-btn">Войти в систему</button>
+                </form>
+
+                <!-- Registration Form -->
+                <form class="auth-form" id="form-register" style="display: none;">
+                    <div class="input-group">
+                        <input type="text" placeholder="Номер договора" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" placeholder="Почта" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" placeholder="Номер телефона" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" placeholder="Пароль" required>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn" style="margin-top: 24px;">Зарегистрироваться</button>
+                </form>
+            </div>
+        </aside>
+    </div>
+
+    <script>
+        const btnLogin = document.getElementById('btn-login');
+        const btnRegister = document.getElementById('btn-register');
+        const formLogin = document.getElementById('form-login');
+        const formRegister = document.getElementById('form-register');
+        const cardTitle = document.getElementById('card-title');
+        const cardSubtitle = document.getElementById('card-subtitle');
+
+        btnLogin.addEventListener('click', () => {
+            // Update buttons
+            btnLogin.classList.add('active');
+            btnRegister.classList.remove('active');
+            
+            // Update forms
+            formLogin.style.display = 'block';
+            formRegister.style.display = 'none';
+            
+            // Update text
+            cardTitle.textContent = 'Вход';
+            cardSubtitle.textContent = 'Войдите под своей учетной записью оператора.';
+        });
+
+        btnRegister.addEventListener('click', () => {
+            // Update buttons
+            btnRegister.classList.add('active');
+            btnLogin.classList.remove('active');
+            
+            // Update forms
+            formRegister.style.display = 'block';
+            formLogin.style.display = 'none';
+            
+            // Update text
+            cardTitle.textContent = 'Регистрация';
+            cardSubtitle.textContent = 'Создайте новую учетную запись оператора.';
+        });
+    </script>
+</body>
+</html>
